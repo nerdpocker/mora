@@ -1018,9 +1018,41 @@ input:focus-visible{
 }
 
 .letter-paper.shown{
-  max-height:900px;
+  max-height:none;
+  height:auto;
   opacity:1;
+  overflow:visible;
+  overflow-wrap:break-word;
 }
+
+@media screen and (max-width:480px){
+  .letter-paper{
+    width:100%;
+    padding:24px 20px;
+  }
+  .letter-paper p{
+    font-size:15px;
+    line-height:1.8;
+  }
+  #view-letter{
+    justify-content:flex-start;
+    padding-top:85px;
+    padding-bottom:40px;
+  }
+}
+
+.letter-paper:not(.shown){
+  padding-top:0;
+  padding-bottom:0;
+  border-width:0;
+}
+.letter-paper{
+  flex-shrink:0;
+}
+.envelope-big{
+  flex-shrink:0;
+}
+
 
 .letter-paper h3{
   font-family:var(--font-display);
@@ -1797,19 +1829,19 @@ footer.tiny{
   var memoriesData = [
 
     {
-      image:'images/photo1.jpg',
+      image:'./photo1.jpg',
       caption:'our first date',
       angle:-7
     },
 
     {
-      image:'images/photo2.jpg',
+      image:'./photo2.jpg',
       caption:'serem tapi lucu',
       angle:5
     },
 
     {
-      image:'images/photo3.jpg',
+      image:'./photo3.jpg',
       caption:'foto legend kita',
       angle:-3
     },
@@ -2017,9 +2049,9 @@ footer.tiny{
         setTimeout(
           function(){
 
-            letterPaper.classList.add(
-              'shown'
-            );
+            if(envBig.classList.contains('open')){
+              letterPaper.classList.add('shown');
+            }
 
           },
           350
